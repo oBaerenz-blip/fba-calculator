@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon FBA Gewinnkalkulator - Hoffmann Germany</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            height: 60px;
+            margin-right: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .input-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .input-section h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .results-section {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .results-section h2 {
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+            text-align: center;
+            color: #ecf0f1;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .result-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #ecf0f1;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ecf0f1;
+        }
+
+        .result-value.positive {
+            color: #27ae60;
+        }
+
+        .result-value.negative {
+            color: #e74c3c;
+        }
+
+        .breakdown {
+            margin-top: 25px;
+        }
+
+        .breakdown h4 {
+            margin-bottom: 15px;
+            color: #ecf0f1;
+            font-size: 1.1rem;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.95rem;
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1rem;
+            padding-top: 12px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+            background: linear-gradient(135deg, #c0392b, #a93226);
+        }
+
+        .info-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .info-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .info-box p {
+            color: #856404;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .category-info {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border-left: 4px solid #3498db;
+        }
+
+        .category-info h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .category-info p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .shipping-info {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border-left: 4px solid #28a745;
+        }
+
+        .shipping-info h4 {
+            color: #155724;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .shipping-info p {
+            color: #155724;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            color: #e74c3c;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .logo-section {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo {
+                margin-right: 0;
+            }
+        }
+
+        .made-in-germany {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <img src="hoffmann-germany (2).svg" alt="Hoffmann Germany Logo" class="logo">
+                <div>
+                    <h1>Amazon FBA Gewinnkalkulator</h1>
+                    <p>Berechnen Sie Ihren Nettogewinn und Ihre Nettospanne für Amazon FBA-Verkäufe</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>📊 Produktdaten eingeben</h2>
+                
+                <div class="form-group">
+                    <label for="productName">Produktname</label>
+                    <input type="text" id="productName" placeholder="z.B. Aluguss-Bratpfanne 28cm">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sellingPrice">Verkaufspreis (€) - Brutto inkl. MwSt.</label>
+                        <input type="text" id="sellingPrice" placeholder="89,99" pattern="[0-9]+([,][0-9]+)?">
+                    </div>
+                    <div class="form-group">
+                        <label for="productCost">Produktkosten (€) - Netto</label>
+                        <input type="text" id="productCost" placeholder="45,00" pattern="[0-9]+([,][0-9]+)?">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productWeight">Gewicht (kg)</label>
+                        <input type="text" id="productWeight" placeholder="2,5" pattern="[0-9]+([,][0-9]+)?">
+                    </div>
+                    <div class="form-group">
+                        <label for="productLength">Länge (cm)</label>
+                        <input type="text" id="productLength" placeholder="28" pattern="[0-9]+([,][0-9]+)?">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productWidth">Breite (cm)</label>
+                        <input type="text" id="productWidth" placeholder="28" pattern="[0-9]+([,][0-9]+)?">
+                    </div>
+                    <div class="form-group">
+                        <label for="productHeight">Höhe (cm)</label>
+                        <input type="text" id="productHeight" placeholder="8" pattern="[0-9]+([,][0-9]+)?">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Produktkategorie</label>
+                    <select id="productCategory">
+                        <option value="">Kategorie wählen</option>
+                        <option value="home">Haus & Garten (15%)</option>
+                        <option value="kitchen">Küche & Haushalt (15%)</option>
+                        <option value="cookware">Kochgeschirr (15%)</option>
+                        <option value="electronics">Elektronik (15%)</option>
+                        <option value="clothing">Bekleidung (17%)</option>
+                        <option value="sports">Sport & Freizeit (15%)</option>
+                        <option value="beauty">Schönheit & Gesundheit (15%)</option>
+                        <option value="toys">Spielzeug (15%)</option>
+                        <option value="books">Bücher (15%)</option>
+                        <option value="automotive">Auto & Motorrad (15%)</option>
+                        <option value="jewelry">Schmuck (20%)</option>
+                        <option value="watches">Uhren (15%)</option>
+                        <option value="shoes">Schuhe (15%)</option>
+                        <option value="handbags">Taschen & Koffer (15%)</option>
+                        <option value="luggage">Reisegepäck (15%)</option>
+                        <option value="musical">Musikinstrumente (15%)</option>
+                        <option value="office">Bürobedarf (15%)</option>
+                        <option value="pet">Haustierbedarf (15%)</option>
+                        <option value="baby">Babyprodukte (15%)</option>
+                        <option value="grocery">Lebensmittel (15%)</option>
+                        <option value="industrial">Industrie & Wissenschaft (15%)</option>
+                        <option value="other">Sonstige (15%)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="shippingType">Versandart</label>
+                    <select id="shippingType">
+                        <option value="">Versandart wählen</option>
+                        <option value="envelope">Umschlag (bis 500g, max. 35x25x3cm) - €1,50</option>
+                        <option value="small_standard">Kleines Standard-Paket (bis 150g, max. 45x35x20cm) - €3,38</option>
+                        <option value="large_standard">Großes Standard-Paket (bis 300g, max. 60x50x40cm) - €4,20</option>
+                        <option value="small_oversized">Kleine übergroße Größe (bis 500g, max. 90x70x60cm) - €5,20</option>
+                        <option value="large_oversized">Große übergroße Größe (bis 1kg, max. 120x80x80cm) - €6,50</option>
+                        <option value="special_oversized">Spezielle übergroße Größe (bis 2kg, max. 150x100x100cm) - €12,00</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="shippingToAmazon">Versand zu Amazon (€) - Netto</label>
+                        <input type="text" id="shippingToAmazon" placeholder="8,50" pattern="[0-9]+([,][0-9]+)?">
+                    </div>
+                    <div class="form-group">
+                        <label for="advertisingCost">Werbung/Marketing (€) - Netto</label>
+                        <input type="text" id="advertisingCost" placeholder="12,00" pattern="[0-9]+([,][0-9]+)?">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="otherCosts">Sonstige Kosten (€) - Netto</label>
+                    <input type="text" id="otherCosts" placeholder="0,00" pattern="[0-9]+([,][0-9]+)?">
+                </div>
+
+                <button class="calculate-btn" onclick="calculateProfit()">💰 Gewinn berechnen</button>
+
+                <div class="category-info" id="categoryInfo" style="display: none;">
+                    <h4>ℹ️ Kategorie-Informationen</h4>
+                    <p id="categoryDescription"></p>
+                </div>
+
+                <div class="shipping-info" id="shippingInfo" style="display: none;">
+                    <h4>📦 Versandart-Informationen</h4>
+                    <p id="shippingDescription"></p>
+                </div>
+
+                <div class="info-box">
+                    <h4>⚠️ Wichtiger Hinweis zur MwSt.</h4>
+                    <p><strong>Verkaufspreis:</strong> Brutto inkl. 19% MwSt. (der Preis, den der Kunde bezahlt)<br>
+                    <strong>Alle anderen Kosten:</strong> Netto ohne MwSt. (Ihre tatsächlichen Kosten)<br>
+                    <strong>Amazon berechnet:</strong> Provisionen und FBA-Gebühren vom Bruttopreis<br>
+                    <strong>Nettogewinn:</strong> Bereits abzüglich der abzuführenden MwSt. (19%)</p>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>📈 Berechnungsergebnisse</h2>
+                
+                <div class="result-card">
+                    <h3>Nettogewinn</h3>
+                    <div class="result-value" id="netProfit">€ 0,00</div>
+                </div>
+
+                <div class="result-card">
+                    <h3>Nettospanne</h3>
+                    <div class="result-value" id="netMargin">0,00%</div>
+                </div>
+
+                <div class="breakdown">
+                    <h4>Kostenaufschlüsselung</h4>
+                    <div class="breakdown-item">
+                        <span>Verkaufspreis:</span>
+                        <span id="breakdownSellingPrice">€ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Amazon Verkaufsprovision:</span>
+                        <span id="breakdownCommission">€ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>FBA Versandgebühr:</span>
+                        <span id="breakdownFbaFee">€ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Lagergebühr (monatlich):</span>
+                        <span id="breakdownStorageFee">€ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Produktkosten:</span>
+                        <span id="breakdownProductCost">€ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Versand zu Amazon:</span>
+                        <span id="breakdownShipping">€ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Werbung/Marketing:</span>
+                        <span id="breakdownAdvertising">€ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Sonstige Kosten:</span>
+                        <span id="breakdownOther">€ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>MwSt. (19% abzuführen):</span>
+                        <span id="breakdownMwst">€ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Gesamtkosten:</span>
+                        <span id="breakdownTotalCosts">€ 0,00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Hoffmann Germany GmbH</strong> - Aluguss-Kochgeschirr Made in Germany</p>
+            <p>Fachberatung: <a href="tel:023739333000">02373 9333000</a> | <a href="mailto:service@hoffmann-germany.de">service@hoffmann-germany.de</a></p>
+            <p>30-Tage Rückgaberecht | Kostenloser Versand & Retoure | In 1-3 Tagen bei Ihnen</p>
+        </div>
+    </div>
+
+    <script>
+        // Amazon FBA Gebührenstruktur
+        const categoryRates = {
+            'home': { commission: 0.15, description: 'Haus & Garten: 15% Verkaufsprovision, moderate FBA-Gebühren' },
+            'kitchen': { commission: 0.15, description: 'Küche & Haushalt: 15% Verkaufsprovision, niedrige FBA-Gebühren bei Küchenartikeln' },
+            'cookware': { commission: 0.15, description: 'Kochgeschirr: 15% Verkaufsprovision, moderate FBA-Gebühren bei schweren Artikeln' },
+            'electronics': { commission: 0.15, description: 'Elektronik: 15% Verkaufsprovision, hohe FBA-Gebühren bei größeren Geräten' },
+            'clothing': { commission: 0.17, description: 'Bekleidung: 17% Verkaufsprovision, niedrige FBA-Gebühren bei leichten Artikeln' },
+            'sports': { commission: 0.15, description: 'Sport & Freizeit: 15% Verkaufsprovision, variable FBA-Gebühren je nach Größe' },
+            'beauty': { commission: 0.15, description: 'Schönheit & Gesundheit: 15% Verkaufsprovision, niedrige FBA-Gebühren' },
+            'toys': { commission: 0.15, description: 'Spielzeug: 15% Verkaufsprovision, moderate FBA-Gebühren' },
+            'books': { commission: 0.15, description: 'Bücher: 15% Verkaufsprovision, sehr niedrige FBA-Gebühren' },
+            'automotive': { commission: 0.15, description: 'Auto & Motorrad: 15% Verkaufsprovision, hohe FBA-Gebühren bei schweren Teilen' },
+            'jewelry': { commission: 0.20, description: 'Schmuck: 20% Verkaufsprovision, sehr niedrige FBA-Gebühren' },
+            'watches': { commission: 0.15, description: 'Uhren: 15% Verkaufsprovision, niedrige FBA-Gebühren' },
+            'shoes': { commission: 0.15, description: 'Schuhe: 15% Verkaufsprovision, moderate FBA-Gebühren' },
+            'handbags': { commission: 0.15, description: 'Taschen & Koffer: 15% Verkaufsprovision, moderate FBA-Gebühren' },
+            'luggage': { commission: 0.15, description: 'Reisegepäck: 15% Verkaufsprovision, hohe FBA-Gebühren bei großen Koffern' },
+            'musical': { commission: 0.15, description: 'Musikinstrumente: 15% Verkaufsprovision, hohe FBA-Gebühren bei großen Instrumenten' },
+            'office': { commission: 0.15, description: 'Bürobedarf: 15% Verkaufsprovision, niedrige bis moderate FBA-Gebühren' },
+            'pet': { commission: 0.15, description: 'Haustierbedarf: 15% Verkaufsprovision, variable FBA-Gebühren' },
+            'baby': { commission: 0.15, description: 'Babyprodukte: 15% Verkaufsprovision, moderate FBA-Gebühren' },
+            'grocery': { commission: 0.15, description: 'Lebensmittel: 15% Verkaufsprovision, spezielle FBA-Gebühren für Lebensmittel' },
+            'industrial': { commission: 0.15, description: 'Industrie & Wissenschaft: 15% Verkaufsprovision, hohe FBA-Gebühren bei schweren Teilen' },
+            'other': { commission: 0.15, description: 'Sonstige: 15% Verkaufsprovision, Standard FBA-Gebühren' }
+        };
+
+        // FBA Versandgebühren basierend auf Versandart (Amazon Deutschland 2024)
+        function calculateFbaFee(shippingType) {
+            const fbaFees = {
+                'envelope': 1.50,           // Umschlag bis 500g
+                'small_standard': 3.38,     // Kleines Standard-Paket bis 150g
+                'large_standard': 4.20,     // Großes Standard-Paket bis 300g
+                'small_oversized': 5.20,    // Kleine übergroße Größe bis 500g
+                'large_oversized': 6.50,    // Große übergroße Größe bis 1kg
+                'special_oversized': 12.00  // Spezielle übergroße Größe bis 2kg
+            };
+            
+            return fbaFees[shippingType] || 0;
+        }
+
+        // Lagergebühren berechnen
+        function calculateStorageFee(volume) {
+            // Standard Lagergebühr: €0.75 pro Kubikmeter pro Monat
+            return volume * 0.75;
+        }
+
+        // Hilfsfunktion für deutsche Zahlenformatierung
+        function parseGermanNumber(value) {
+            if (!value) return 0;
+            // Ersetze Komma durch Punkt für JavaScript parseFloat
+            return parseFloat(value.toString().replace(',', '.')) || 0;
+        }
+
+        // Hilfsfunktion für deutsche Ausgabeformatierung
+        function formatGermanNumber(number, decimals = 2) {
+            return number.toFixed(decimals).replace('.', ',');
+        }
+
+        function calculateProfit() {
+            // Eingabewerte abrufen (deutsche Formatierung)
+            const sellingPrice = parseGermanNumber(document.getElementById('sellingPrice').value);
+            const productCost = parseGermanNumber(document.getElementById('productCost').value);
+            const productWeight = parseGermanNumber(document.getElementById('productWeight').value);
+            const productLength = parseGermanNumber(document.getElementById('productLength').value);
+            const productWidth = parseGermanNumber(document.getElementById('productWidth').value);
+            const productHeight = parseGermanNumber(document.getElementById('productHeight').value);
+            const category = document.getElementById('productCategory').value;
+            const shippingType = document.getElementById('shippingType').value;
+            const shippingToAmazon = parseGermanNumber(document.getElementById('shippingToAmazon').value);
+            const advertisingCost = parseGermanNumber(document.getElementById('advertisingCost').value);
+            const otherCosts = parseGermanNumber(document.getElementById('otherCosts').value);
+
+            // Nur validieren wenn tatsächlich berechnet werden soll
+            if (sellingPrice === 0) {
+                // Wenn kein Verkaufspreis eingegeben ist, keine Berechnung durchführen
+                return;
+            }
+            
+            if (!category || !shippingType) {
+                // Zeige Hinweis nur wenn Verkaufspreis eingegeben aber andere Felder fehlen
+                document.getElementById('netProfit').textContent = 'Bitte Kategorie und Versandart wählen';
+                document.getElementById('netMargin').textContent = '0,00%';
+                return;
+            }
+
+            // Kategorie-Informationen anzeigen
+            const categoryInfo = categoryRates[category];
+            if (categoryInfo) {
+                document.getElementById('categoryDescription').textContent = categoryInfo.description;
+                document.getElementById('categoryInfo').style.display = 'block';
+            }
+
+            // Versandart-Informationen anzeigen
+            const shippingDescriptions = {
+                'envelope': 'Umschlag: €1,50 FBA-Gebühr - Ideal für leichte, flache Artikel wie Bücher, CDs, kleine Accessoires (bis 500g)',
+                'small_standard': 'Kleines Standard-Paket: €3,38 FBA-Gebühr - Für Artikel bis 150g und 45x35x20cm',
+                'large_standard': 'Großes Standard-Paket: €4,20 FBA-Gebühr - Für Artikel bis 300g und 60x50x40cm',
+                'small_oversized': 'Kleine übergroße Größe: €5,20 FBA-Gebühr - Für Artikel bis 500g und 90x70x60cm',
+                'large_oversized': 'Große übergroße Größe: €6,50 FBA-Gebühr - Für Artikel bis 1kg und 120x80x80cm',
+                'special_oversized': 'Spezielle übergroße Größe: €12,00 FBA-Gebühr - Für sehr große Artikel bis 2kg und 150x100x100cm'
+            };
+            
+            if (shippingType && shippingDescriptions[shippingType]) {
+                document.getElementById('shippingDescription').textContent = shippingDescriptions[shippingType];
+                document.getElementById('shippingInfo').style.display = 'block';
+            }
+
+            // Berechnungen
+            const commissionRate = categoryRates[category]?.commission || 0.15;
+            const commission = sellingPrice * commissionRate;
+            
+            const fbaFee = calculateFbaFee(shippingType);
+            
+            const volume = (productLength * productWidth * productHeight) / 1000000; // m³
+            const storageFee = calculateStorageFee(volume);
+            
+            // MwSt. Berechnung (19% vom Bruttopreis)
+            const mwstRate = 0.19;
+            const netSellingPrice = sellingPrice / (1 + mwstRate); // Netto-Umsatz ohne MwSt.
+            
+            // Kosten ohne MwSt. (da diese bereits netto sind)
+            const totalCosts = productCost + commission + fbaFee + storageFee + shippingToAmazon + advertisingCost + otherCosts;
+            
+            // Nettogewinn = Netto-Umsatz - Kosten
+            const netProfit = netSellingPrice - totalCosts;
+            const netMargin = sellingPrice > 0 ? (netProfit / sellingPrice) * 100 : 0;
+
+            // Ergebnisse anzeigen (deutsche Formatierung)
+            document.getElementById('netProfit').textContent = `€ ${formatGermanNumber(netProfit)}`;
+            document.getElementById('netProfit').className = `result-value ${netProfit >= 0 ? 'positive' : 'negative'}`;
+            
+            document.getElementById('netMargin').textContent = `${formatGermanNumber(netMargin)}%`;
+            document.getElementById('netMargin').className = `result-value ${netMargin >= 0 ? 'positive' : 'negative'}`;
+
+            // Aufschlüsselung anzeigen (deutsche Formatierung)
+            document.getElementById('breakdownSellingPrice').textContent = `€ ${formatGermanNumber(sellingPrice)}`;
+            document.getElementById('breakdownCommission').textContent = `€ ${formatGermanNumber(commission)}`;
+            document.getElementById('breakdownFbaFee').textContent = `€ ${formatGermanNumber(fbaFee)}`;
+            document.getElementById('breakdownStorageFee').textContent = `€ ${formatGermanNumber(storageFee)}`;
+            document.getElementById('breakdownProductCost').textContent = `€ ${formatGermanNumber(productCost)}`;
+            document.getElementById('breakdownShipping').textContent = `€ ${formatGermanNumber(shippingToAmazon)}`;
+            document.getElementById('breakdownAdvertising').textContent = `€ ${formatGermanNumber(advertisingCost)}`;
+            document.getElementById('breakdownOther').textContent = `€ ${formatGermanNumber(otherCosts)}`;
+            
+            // MwSt. Berechnung für Anzeige
+            const mwstAmount = sellingPrice - netSellingPrice;
+            document.getElementById('breakdownMwst').textContent = `€ ${formatGermanNumber(mwstAmount)}`;
+            
+            document.getElementById('breakdownTotalCosts').textContent = `€ ${formatGermanNumber(totalCosts + mwstAmount)}`;
+        }
+
+        // Event Listener für Kategorie-Änderung
+        document.getElementById('productCategory').addEventListener('change', function() {
+            const category = this.value;
+            if (category && categoryRates[category]) {
+                document.getElementById('categoryDescription').textContent = categoryRates[category].description;
+                document.getElementById('categoryInfo').style.display = 'block';
+            } else {
+                document.getElementById('categoryInfo').style.display = 'none';
+            }
+            // Berechnung auslösen
+            calculateProfit();
+        });
+
+        // Event Listener für Versandart-Änderung
+        document.getElementById('shippingType').addEventListener('change', function() {
+            const shippingType = this.value;
+            const shippingDescriptions = {
+                'envelope': 'Umschlag: €1,50 FBA-Gebühr - Ideal für leichte, flache Artikel wie Bücher, CDs, kleine Accessoires (bis 500g)',
+                'small_standard': 'Kleines Standard-Paket: €3,38 FBA-Gebühr - Für Artikel bis 150g und 45x35x20cm',
+                'large_standard': 'Großes Standard-Paket: €4,20 FBA-Gebühr - Für Artikel bis 300g und 60x50x40cm',
+                'small_oversized': 'Kleine übergroße Größe: €5,20 FBA-Gebühr - Für Artikel bis 500g und 90x70x60cm',
+                'large_oversized': 'Große übergroße Größe: €6,50 FBA-Gebühr - Für Artikel bis 1kg und 120x80x80cm',
+                'special_oversized': 'Spezielle übergroße Größe: €12,00 FBA-Gebühr - Für sehr große Artikel bis 2kg und 150x100x100cm'
+            };
+            
+            if (shippingType && shippingDescriptions[shippingType]) {
+                document.getElementById('shippingDescription').textContent = shippingDescriptions[shippingType];
+                document.getElementById('shippingInfo').style.display = 'block';
+            } else {
+                document.getElementById('shippingInfo').style.display = 'none';
+            }
+            // Berechnung auslösen
+            calculateProfit();
+        });
+
+        // Automatische Berechnung nur bei bestimmten Feldern
+        const autoCalculateInputs = ['sellingPrice', 'productCost', 'shippingToAmazon', 'advertisingCost', 'otherCosts'];
+        autoCalculateInputs.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('input', calculateProfit);
+            }
+        });
+    </script>
+</body>
+</html>
